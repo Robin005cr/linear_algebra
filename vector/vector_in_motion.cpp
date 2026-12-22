@@ -1,15 +1,15 @@
 /*
-* project   : https://github.com/Robin005cr/linear_algebra
-* file name : vector_in_motion.cpp
-* author    : Robin CR
-* mail id   : robinchovallurraju@gmail.com
-* portfolio : https://robin005cr.github.io/
-*
-* Note : If any mistakes, errors, or inconsistencies are found in the code, please feel free to mail me.
-* Suggestions for improvements or better methods are always welcome and appreciated.
-* I value constructive feedback and aim to continuously improve the quality of the work.
-*
-*/
+ * project   : https://github.com/Robin005cr/linear_algebra
+ * file name : vector_in_motion.cpp
+ * author    : Robin CR
+ * mail id   : robinchovallurraju@gmail.com
+ * portfolio : https://robin005cr.github.io/
+ *
+ * Note : If any mistakes, errors, or inconsistencies are found in the code, please feel free to mail me.
+ * Suggestions for improvements or better methods are always welcome and appreciated.
+ * I value constructive feedback and aim to continuously improve the quality of the work.
+ *
+ */
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -19,7 +19,9 @@ using namespace std;
 struct Vector3D
 {
     float x, y, z;
-
+    Vector3D(float x = 0, float y = 0, float z = 0) : x{x}, y{y}, z{z}
+    {
+    }
     float calcMagnitude() const
     {
         return sqrt(x * x + y * y + z * z);
@@ -36,17 +38,39 @@ struct Vector3D
 
         return {x / magnitude, y / magnitude, z / magnitude};
     }
+    Vector3D operator+(const Vector3D &rhs)
+    {
+        Vector3D result;
+        result.x = x + rhs.x;
+        result.y = y + rhs.y;
+        result.z = z + rhs.z;
+        return result;
+    }
+    Vector3D operator-(const Vector3D &rhs)
+    {
+        Vector3D result;
+        result.x = x - rhs.x;
+        result.y = y - rhs.y;
+        result.z = z - rhs.z;
+        return result;
+    }
+    void print()
+    {
+        cout << "x = " << x << endl;
+        cout << "y = " << y << endl;
+        cout << "z = " << z << endl;
+    }
 };
 
 class VectorOperations
 {
 public:
-    float dotProduct(const Vector3D& a, const Vector3D& b) const
+    float dotProduct(const Vector3D &a, const Vector3D &b) const
     {
         return a.x * b.x + a.y * b.y + a.z * b.z;
     }
 
-    Vector3D crossProduct(const Vector3D& a, const Vector3D& b) const
+    Vector3D crossProduct(const Vector3D &a, const Vector3D &b) const
     {
         return {
             a.y * b.z - a.z * b.y,
@@ -54,7 +78,7 @@ public:
             a.x * b.y - a.y * b.x};
     }
 
-    float getAngle(const Vector3D& a, const Vector3D& b) const
+    float getAngle(const Vector3D &a, const Vector3D &b) const
     {
         const float magnitudeProduct = a.calcMagnitude() * b.calcMagnitude();
 
@@ -87,6 +111,9 @@ int main()
     cout << "Cross product A×B: (" << crossAB.x << ", " << crossAB.y << ", " << crossAB.z << ")\n";
 
     cout << "Angle between A and B: " << op.getAngle(A, B) << " degrees\n";
+
+    Vector3D a = A+B;
+    a.print();
 
     return 0;
 }
